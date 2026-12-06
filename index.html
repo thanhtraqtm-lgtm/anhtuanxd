@@ -103,4 +103,226 @@ footer small{display:block;margin-top:36px;border-top:1px solid #2a2e33;padding-
 <header><div class="w">
 <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-label="Logo Anh Tuấn"><polygon points="0,0 40,0 40,28 28,40 0,40" fill="#F5A300"/><path d="M7 33 L20 7 L33 33 H27.2 L20 18.5 L12.8 33 Z" fill="#0e1012"/><rect x="13" y="25.5" width="14" height="3.4" fill="#0e1012"/><rect x="3" y="3" width="8" height="2.4" fill="#0e1012"/></svg><div><span id="nm"></span><small id="tg"></small></div></a>
 <nav><a href="#dich-vu">Dịch vụ</a><a href="#du-an">Dự án</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tin-tuc">Tin tức</a><a href="#lien-he">Liên hệ</a></nav>
-<a class="btn header-cta" id
+<a class="btn header-cta" id="hp" href="#lien-he">Liên hệ</a>
+</div></header>
+
+<div class="hero" id="top">
+<div id="hi"></div>
+<div class="w">
+<div class="eyebrow">Tổng thầu thiết kế &amp; thi công</div>
+<h1 id="ht"></h1>
+<p id="hs"></p>
+<div class="cta"><a class="btn" href="#du-an">Xem dự án</a><a class="btn o" href="#lien-he">Nhận báo giá</a></div>
+</div>
+<div class="stats"><div class="w" id="st"></div></div>
+</div>
+
+<section id="dich-vu"><div class="w">
+<div class="k">Năng lực</div><h2>Dịch vụ của chúng tôi</h2>
+<div class="sv" id="sv"></div></div></section>
+
+<section id="du-an" class="dark"><div class="w">
+<div class="k">Công trình tiêu biểu</div><h2>Dự án đã thực hiện</h2>
+<div class="grid" id="pj"></div>
+</div></section>
+
+<section id="gioi-thieu"><div class="w about">
+<div class="blk" id="ab"></div>
+<div><div class="k">Về chúng tôi</div><h2 id="at"></h2><p id="ap" class="art"></p><ul id="al"></ul></div>
+</div></section>
+
+<section id="tin-tuc" class="dark"><div class="w">
+<div class="k">Cập nhật</div><h2>Tin tức &amp; hoạt động</h2>
+<div class="grid" id="nw"></div>
+</div></section>
+
+<footer id="lien-he"><div class="w">
+<div class="g">
+<div><h3 id="fn"></h3><p>Đối tác tin cậy cho mọi công trình, từ nền móng đến bàn giao.</p></div>
+<div><h3>Liên hệ</h3><p id="fc"></p></div>
+<div><h3>Điều hướng</h3><p><a href="#dich-vu">Dịch vụ</a><br><a href="#du-an">Dự án</a><br><a href="#tin-tuc">Tin tức</a></p></div>
+</div><small>© 2026 – Mọi quyền được bảo lưu.<button class="lk" data-a="lg" style="float:right;color:#7c828a;text-decoration:none">Quản trị</button></small>
+</div></footer>
+
+<input type="file" id="imf" accept=".json,application/json" hidden>
+<div id="bar" style="display:none"></div>
+<div id="md"><div class="mb" id="mb"></div></div>
+
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okU=u=>/^(\/_blob\/|https:\/\/)/.test(u||"")?u:"";
+let S={name:"Anh Tuấn",tag:"Xây dựng",heroT:"Xây nền móng cho tương lai",heroS:"Tổng thầu thiết kế và thi công công trình dân dụng, công nghiệp, hạ tầng – đúng tiến độ, đúng chất lượng, an toàn tuyệt đối.",phone:"0900 000 000",email:"lienhe@anhtuan.vn",addr:"Số 1, đường Trần Phú, Hưng Yên",heroImg:"",stats:"15+|Năm kinh nghiệm\n120+|Công trình hoàn thành\n300+|Kỹ sư & công nhân\n0|Sự cố mất an toàn lao động",svc:"Dân dụng|Nhà ở, chung cư, văn phòng, trường học, bệnh viện.\nCông nghiệp|Nhà xưởng, kho bãi, khu công nghiệp, kết cấu thép.\nHạ tầng|Đường giao thông, cầu cống, san nền, cấp thoát nước.\nNội thất & hoàn thiện|Thiết kế, thi công trọn gói, bàn giao chìa khoá.",aboutT:"Xây bằng uy tín,\nbàn giao đúng hẹn",aboutP:"Chúng tôi là đơn vị tổng thầu với đội ngũ kỹ sư giàu kinh nghiệm, quy trình quản lý chất lượng chặt chẽ và cam kết minh bạch về chi phí, tiến độ ở từng giai đoạn.",aboutL:"Báo giá rõ ràng, không phát sinh ngoài hợp đồng\nGiám sát hiện trường, báo cáo tiến độ hằng tuần\nBảo hành công trình theo cam kết\nVật liệu chính hãng, đầy đủ chứng nhận chất lượng",aboutQ:"Chất lượng là nền móng\ncủa mọi công trình",aboutImg:""};
+let P=[],N=[],db=null,assets=null,adm=false,edit=false,pn=9,nn=6,NT="",U=null,cl=null;
+const DP=[{id:"a",title:"Nhà xưởng KCN",cat:"Công nghiệp",loc:"Hưng Yên · 2025"},{id:"b",title:"Chung cư Park View",cat:"Dân dụng",loc:"Hà Nội · 2024"},{id:"c",title:"Đường liên khu",cat:"Hạ tầng",loc:"Hải Dương · 2024"}];
+const DN=[{id:"a",title:"Khởi công dự án nhà xưởng mới",date:"2026-11-20",sum:"Lễ khởi công diễn ra với sự tham dự của đại diện chủ đầu tư.",body:"Nội dung chi tiết sẽ được cập nhật."}];
+const fd=d=>d?d.split("-").reverse().join("/"):"";
+const im=(u,cls)=>okU(u)?`<img class="im ${cls||""}" src="${esc(u)}" alt="" loading="lazy">`:`<div class="im ph"></div>`;
+const tools=(c,id)=>edit?`<div class="tools"><button data-a="e" data-c="${c}" data-id="${id}" title="Sửa">✎</button><button data-a="d" data-c="${c}" data-id="${id}" title="Xoá">🗑</button></div>`:"";
+const FM={
+ projects:[["title","Tên dự án"],["cat","Loại hình (Dân dụng, Công nghiệp…)"],["loc","Địa điểm · năm"],["img","Hình ảnh","img"]],
+ news:[["title","Tiêu đề"],["date","Ngày đăng","date"],["sum","Tóm tắt ngắn","area"],["body","Nội dung đầy đủ","area"],["img","Hình ảnh","img"]],
+ site:[["name","Tên công ty"],["tag","Dòng phụ dưới logo"],["heroT","Tiêu đề trang chủ"],["heroS","Mô tả trang chủ","area"],["heroImg","Ảnh bìa trang chủ","img"],["phone","Điện thoại"],["email","Email"],["addr","Địa chỉ"]]
+};
+const IM=["img","heroImg","aboutImg"],kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB",ln=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean),br=t=>esc(t).replace(/\n/g,"<br>");
+FM.site=[["name","Tên công ty"],["tag","Dòng phụ dưới logo"],["heroT","Tiêu đề trang chủ"],["heroS","Mô tả trang chủ","area"],["heroImg","Ảnh bìa trang chủ","img"],["stats","Số liệu nổi bật (mỗi dòng: số|nhãn)","area"],["svc","Dịch vụ (mỗi dòng: Tên|Mô tả)","area"],["aboutT","Tiêu đề phần Giới thiệu","area"],["aboutP","Đoạn giới thiệu","area"],["aboutL","Các cam kết (mỗi dòng một ý)","area"],["aboutQ","Câu khẩu hiệu trên ảnh","area"],["aboutImg","Ảnh phần Giới thiệu","img"],["phone","Điện thoại"],["email","Email"],["addr","Địa chỉ"]];
+function render(){
+ $("#nm").textContent=S.name;$("#tg").textContent=S.tag;$("#fn").textContent=S.name+" "+S.tag;
+ $("#ht").innerHTML=esc(S.heroT).replace(/(\S+)$/,"<em>$1</em>");$("#hs").textContent=S.heroS;
+ $("#hi").innerHTML=okU(S.heroImg)?`<img src="${esc(S.heroImg)}" alt="">`:"";
+ $("#hp").textContent=S.phone;$("#hp").href="tel:"+S.phone.replace(/[^\d+]/g,"");
+ $("#fc").innerHTML=`${esc(S.phone)}<br>${esc(S.email)}<br>${esc(S.addr)}`;
+ $("#st").innerHTML=ln(S.stats).map(x=>{const[a,b]=x.split("|");return`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`}).join("");
+ $("#sv").innerHTML=ln(S.svc).map((x,i)=>{const[a,b]=x.split("|");return`<div><b>0${i+1}</b><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`}).join("");
+ $("#at").innerHTML=br(S.aboutT);$("#ap").textContent=S.aboutP;$("#al").innerHTML=ln(S.aboutL).map(x=>`<li>${esc(x)}</li>`).join("");
+ $("#ab").innerHTML=(okU(S.aboutImg)?`<img src="${esc(S.aboutImg)}" alt="">`:"")+`<b></b><span>${br(S.aboutQ)}</span>`;
+ const pp=db?P:DP,nl=db?N:DN;
+ $("#pj").innerHTML=pp.length?pp.slice(0,pn).map(p=>`<div class="card">${tools("projects",p.id)}<div class="iw">${im(p.img)}</div><div class="b"><span class="tag">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.loc)}</p></div></div>`).join("")+(pp.length>pn?`<div class="more"><button class="btn" data-a="m" data-c="p">Xem thêm dự án (${pp.length-pn})</button></div>`:""):`<div class="empty">Chưa có dự án nào.${adm?" Bấm “+ Dự án” ở thanh quản trị bên dưới.":""}</div>`;
+ $("#nw").innerHTML=nl.length?nl.slice(0,nn).map(n=>`<div class="card nws" data-a="r" data-id="${n.id}">${tools("news",n.id)}<div class="iw">${im(n.img)}</div><div class="b"><div class="d">${fd(n.date)}</div><h3>${esc(n.title)}</h3><p>${esc(n.sum)}</p></div></div>`).join("")+(nl.length>nn?`<div class="more"><button class="btn" data-a="m" data-c="n">Xem thêm tin tức (${nl.length-nn})</button></div>`:""):`<div class="empty">Chưa có tin tức nào.${adm?" Bấm “+ Tin tức” ở thanh quản trị bên dưới.":""}</div>`;
+ bar();
+}
+function bar(){
+ const b=$("#bar");if(!adm){b.style.display="none";return}
+ b.style.display="flex";
+ b.innerHTML=`<span>QUẢN TRỊ</span><button data-a="t" class="${edit?"on":""}">✎ Chế độ sửa: ${edit?"BẬT":"TẮT"}</button><button data-a="n" data-c="projects">+ Dự án</button><button data-a="n" data-c="news">+ Tin tức</button><button data-a="n" data-c="site">⚙ Thông tin &amp; ảnh bìa</button><button data-a="ex" data-c="1">⬇ Sao lưu (kèm ảnh)</button><button data-a="ex" data-c="0">⬇ Sao lưu (chỉ chữ)</button><button data-a="im">⬆ Khôi phục</button><button data-a="lo">Đăng xuất</button><span>${esc(NT)}</span>${U?`<span>Kho ảnh: ${U.files}/${U.maxFiles} ảnh · ${kb(U.bytes)}/${kb(U.maxBytes)}</span>`:""}`;
+}
+const note=t=>{NT=t;bar()};
+async function usage(){}
+async function delA(u){const k="/object/public/images/",i=(u||"").indexOf(k);if(!sb||i<0)return;try{await sb.storage.from("images").remove([decodeURIComponent(u.slice(i+k.length).split("?")[0])])}catch(e){}}
+async function shrink(f,mx){
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type))return f;
+ const b=await createImageBitmap(f),r=Math.min(1,mx/Math.max(b.width,b.height)),c=document.createElement("canvas");
+ c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);
+ const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
+ return new Promise(ok=>c.toBlob(o=>ok(o&&o.size<f.size?o:f),"image/jpeg",.82));
+}
+function modal(c,id){
+ const old=c==="site"?S:(c==="projects"?P:N).find(x=>x.id===id)||{};
+ const v={...old},imgs=FM[c].filter(f=>f[2]==="img").map(f=>f[0]);let busy=false;
+ const t={projects:"Dự án",news:"Tin tức",site:"Thông tin trang web"}[c];
+ const pw=u=>okU(u)?`<img class="pv" src="${esc(u)}" alt=""><br><button class="lk" data-rm="1">Gỡ ảnh</button>`:"";
+ $("#mb").innerHTML=`<h3>${id?"Sửa":"Thêm"} · ${t}</h3>`+FM[c].map(([k,l,ty])=>
+  ty==="img"?`<label>${l}</label><div class="fl" data-k="${k}"><input type="file" accept="image/*"><div class="pw">${pw(v[k])}</div><div class="msg">Ảnh tự động được nén trước khi tải lên.</div></div>`
+  :ty==="area"?`<label>${l}</label><textarea data-k="${k}" ${c==="site"&&/stats|svc|aboutL/.test(k)?'style="min-height:120px"':""}>${esc(v[k])}</textarea>`
+  :`<label>${l}</label><input ${ty==="date"?'type="date"':""} data-k="${k}" value="${esc(v[k])}">`).join("")+
+  `<div class="row"><button class="btn o" style="color:inherit;box-shadow:inset 0 0 0 2px var(--line)" data-a="x">Huỷ</button><button class="btn" data-a="s">Lưu</button></div>`;
+ $("#md").className="o";$("#mb").scrollTop=0;
+ const orphan=async k=>{if(v[k]&&v[k]!==old[k])await delA(v[k])};
+ cl=()=>{imgs.forEach(k=>{if(v[k]&&v[k]!==old[k])delA(v[k])})};
+ $("#mb").onchange=async e=>{
+  const f=e.target;if(f.type!=="file"||!f.files[0])return;
+  const w=f.closest(".fl"),k=w.dataset.k,m=w.querySelector(".msg"),file=f.files[0];
+  if(!assets){m.textContent="Không thể tải ảnh lên ở chế độ này.";return}
+  busy=true;m.textContent="Đang nén và tải ảnh…";
+  try{const b=await shrink(file,k==="heroImg"?2000:1600),r=await assets.upload(b);
+   await orphan(k);v[k]=r.url;w.querySelector(".pw").innerHTML=pw(r.url);
+   m.textContent=`Đã nén ${kb(file.size)} → ${kb(b.size)} ✓`;usage();
+  }catch(er){m.textContent="Tải ảnh thất bại: "+(er.message||er.code||"lỗi")}
+  busy=false;f.value="";
+ };
+ $("#mb").onclick=async e=>{
+  const el=e.target;
+  if(el.dataset.rm){const w=el.closest(".fl"),k=w.dataset.k;await orphan(k);v[k]="";w.querySelector(".pw").innerHTML="";return}
+  if(el.dataset.a==="x"){closeM();return}
+  if(el.dataset.a!=="s"||busy)return;
+  $("#mb").querySelectorAll("input[data-k],textarea[data-k]").forEach(i=>v[i.dataset.k]=i.value.trim());
+  el.textContent="Đang lưu…";
+  try{
+   const{id:_,...rest}=v;
+   if(c==="site")await db.doc("site/main").set({...S,...rest});
+   else if(id)await db.collection(c).doc(id).set({...rest,updated:Date.now()});
+   else await db.collection(c).add({...rest,created:Date.now()});
+   cl=null;for(const k of imgs)if(old[k]&&old[k]!==v[k])await delA(old[k]);
+   closeM();
+  }catch(er){el.textContent="Lưu lỗi – thử lại"}
+ };
+}
+function closeM(){if(cl){cl();cl=null}$("#md").className="";$("#mb").innerHTML=""}
+const i2d=u=>new Promise(r=>{if(!okU(u))return r("");const i=new Image();i.crossOrigin="anonymous";i.onload=()=>{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);try{r(c.toDataURL("image/jpeg",.9))}catch(e){r("")}};i.onerror=()=>r("");i.src=u});
+const d2b=d=>{const[h,b]=d.split(","),m=/:(.*?);/.exec(h)[1],s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m})};
+async function exp(withImg){
+ try{
+  note("Đang gom dữ liệu…");
+  const one=async o=>{const{id,...r}=o,x={...r};for(const k of IM)if(r[k]){if(withImg)x[k+"Data"]=await i2d(r[k]);delete x[k]}return x};
+  const out={app:"anhtuan-web",ver:1,date:new Date().toISOString(),withImages:withImg,site:await one(S),projects:[],news:[]};
+  for(const p of P)out.projects.push(await one(p));
+  for(const n of N)out.news.push(await one(n));
+  saveF("sao-luu-anhtuan-"+out.date.slice(0,10)+(withImg?"":"-chu")+".json",JSON.stringify(out));
+  note(`Đã sao lưu ${P.length} dự án, ${N.length} tin ✓`);
+ }catch(e){note("Sao lưu lỗi: "+(e.code==="too_large"?"file quá lớn, hãy dùng ‘chỉ chữ’":(e.message||e.code||"không rõ")))}
+}
+async function imp(file){
+ try{
+  const j=JSON.parse(await file.text());if(j.app!=="anhtuan-web")throw new Error("không phải file sao lưu của trang này");
+  note("Đang khôi phục…");
+  const one=async o=>{const x={...o};for(const k of IM){const d=o[k+"Data"];delete x[k+"Data"];if(d)x[k]=(await assets.upload(d2b(d))).url}return x};
+  const s2=await one(j.site||{});for(const k of IM)if(s2[k]&&S[k])await delA(S[k]);
+  await db.doc("site/main").set({...S,...s2});
+  for(const p of j.projects||[])await db.collection("projects").add(await one(p));
+  for(const n of j.news||[])await db.collection("news").add(await one(n));
+  note("Khôi phục xong ✓");usage();
+ }catch(e){note("Khôi phục lỗi: "+(e.message||e.code||"không rõ"))}
+}
+function read(id){
+ const n=(db?N:DN).find(x=>x.id===id);if(!n)return;
+ $("#mb").innerHTML=`${okU(n.img)?`<img src="${esc(n.img)}" alt="" style="width:100%;margin-bottom:16px">`:""}<div class="d" style="color:var(--amber);font-weight:600">${fd(n.date)}</div><h3>${esc(n.title)}</h3><div class="art">${esc(n.body||n.sum)}</div><div class="row"><button class="btn" data-a="x">Đóng</button></div>`;
+ $("#mb").onclick=e=>{if(e.target.dataset.a==="x")closeM()};$("#md").className="o";
+}
+document.addEventListener("click",async e=>{
+ if(e.target===$("#md")){closeM();return}
+ const el=e.target.closest("[data-a]");if(!el||el.closest("#mb"))return;
+ const{a,c,id}=el.dataset;
+ if(a==="t"){edit=!edit;render()}
+ else if(a==="n")modal(c,null);
+ else if(a==="ex")exp(c==="1");
+ else if(a==="lg")login();
+ else if(a==="lo")sb.auth.signOut();
+ else if(a==="im")$("#imf").click();
+ else if(a==="m"){if(c==="p")pn+=9;else nn+=6;render()}
+ else if(a==="e"){e.stopPropagation();modal(c,id)}
+ else if(a==="d"){e.stopPropagation();
+  if(!el.classList.contains("arm")){el.classList.add("arm");el.textContent="?";setTimeout(()=>{el.classList.remove("arm");el.textContent="🗑"},3000);return}
+  try{const it=(c==="projects"?P:N).find(x=>x.id===id);await db.collection(c).doc(id).delete();if(it)await delA(it.img)}catch(er){}}
+ else if(a==="r"&&!e.target.closest(".tools"))read(id);
+});
+const SID="00000000-0000-0000-0000-000000000001",T="items",CF=window.SITE_CONFIG||{};
+let sb=null;
+try{if(/^https:\/\/[^\/]+\.supabase\.co/.test(CF.url||"")&&CF.key&&window.supabase)sb=window.supabase.createClient(CF.url,CF.key)}catch(e){}
+const ck=r=>{if(r&&r.error)throw r.error};
+async function load(){
+ const{data,error}=await sb.from(T).select("id,kind,data");if(error)return;
+ P=[];N=[];for(const r of data){if(r.kind==="site")S={...S,...r.data};else(r.kind==="projects"?P:N).push({id:r.id,...r.data})}
+ const f=(a,b)=>(b.created||0)-(a.created||0);P.sort(f);N.sort(f);render();
+}
+const saveF=(n,t)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+if(sb){
+ db={collection:c=>({add:async d=>{ck(await sb.from(T).insert({kind:c,data:d}));await load()},
+   doc:id=>({set:async d=>{ck(await sb.from(T).update({data:d}).eq("id",id));await load()},delete:async()=>{ck(await sb.from(T).delete().eq("id",id));await load()}})}),
+  doc:()=>({set:async d=>{ck(await sb.from(T).upsert({id:SID,kind:"site",data:d}));await load()}})};
+ assets={upload:async b=>{const p=(crypto.randomUUID?crypto.randomUUID():Date.now()+""+Math.random().toString(16).slice(2))+"."+((b.type||"image/jpeg").split("/")[1]||"jpg").replace("jpeg","jpg");
+  ck(await sb.storage.from("images").upload(p,b,{contentType:b.type||"image/jpeg",cacheControl:"31536000"}));
+  return{url:sb.storage.from("images").getPublicUrl(p).data.publicUrl}}};
+}
+function login(){
+ $("#mb").onchange=null;$("#md").className="o";cl=null;
+ if(!sb){$("#mb").innerHTML=`<h3>Chưa kết nối dữ liệu</h3><p>Hãy điền địa chỉ và khoá Supabase vào file <b>config.js</b> (xem HUONG-DAN.md).</p><div class="row"><button class="btn" data-a="x">Đóng</button></div>`;$("#mb").onclick=e=>{if(e.target.dataset.a==="x")closeM()};return}
+ $("#mb").innerHTML=`<h3>Đăng nhập quản trị</h3><label>Email</label><input id="le" type="email" autocomplete="username"><label>Mật khẩu</label><input id="lp" type="password" autocomplete="current-password"><div class="msg" id="lm"></div><div class="row"><button class="btn o" style="color:inherit;box-shadow:inset 0 0 0 2px var(--line)" data-a="x">Huỷ</button><button class="btn" data-a="s">Đăng nhập</button></div>`;
+ $("#mb").onclick=async e=>{const a=e.target.dataset.a;if(a==="x")closeM();if(a!=="s")return;
+  $("#lm").textContent="Đang đăng nhập…";
+  const{error}=await sb.auth.signInWithPassword({email:$("#le").value.trim(),password:$("#lp").value});
+  if(error)$("#lm").textContent="Sai email hoặc mật khẩu.";else closeM()};
+ $("#mb").onkeydown=e=>{if(e.key==="Enter")$("#mb [data-a=s]").click()};
+}
+$("#imf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)imp(f)};
+render();
+(async()=>{
+ if(!sb)return;
+ await load();
+ try{const{data}=await sb.auth.getSession();adm=!!data.session;render()}catch(e){}
+ sb.auth.onAuthStateChange((ev,se)=>{adm=!!se;if(!adm)edit=false;render()});
+})();
+</script>
+</body>
+</html>
