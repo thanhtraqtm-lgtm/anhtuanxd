@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anh Tuấn – Tổng thầu xây dựng</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#F5A300;--ink:#0e1012;--bg:#f6f4ef;--fg:#16181b;--card:#fff;--mut:#5d636b;--line:#dcd8cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#ecebe6;--card:#1d2024;--mut:#9aa0a8;--line:#2c3036}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#ecebe6;--card:#1d2024;--mut:#9aa0a8;--line:#2c3036}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink);color:#fff;border-bottom:3px solid var(--amber)}
+header .w{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.logo i{width:34px;height:34px;background:var(--amber);color:var(--ink);display:grid;place-items:center;font-style:normal;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.logo small{display:block;font:600 10px Barlow,sans-serif;letter-spacing:.3em;color:var(--amber);margin-top:-2px}
+.logo svg{width:40px;height:40px;flex:none}nav{margin-left:auto;display:flex;gap:22px;font-weight:500;font-size:15px}
+nav a:hover{color:var(--amber)}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);font:700 16px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:12px 24px;border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+.btn:hover{filter:brightness(1.08)}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff;clip-path:none}
+.hero{position:relative;min-height:calc(100svh - 67px);background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#hi{position:absolute;inset:0}#hi img{width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,16,18,.92) 20%,rgba(14,16,18,.35)),repeating-linear-gradient(0deg,transparent 0 59px,rgba(245,163,0,.07) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,rgba(245,163,0,.07) 59px 60px)}
+.hero .w{position:relative;z-index:2;padding-top:90px;padding-bottom:50px}
+.eyebrow{color:var(--amber);font:600 14px Barlow;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:40px;height:3px;background:var(--amber)}
+.hero h1{font-size:clamp(46px,8.5vw,112px);font-weight:700;margin:18px 0;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{max-width:560px;font-size:18px;color:#d3d6da;margin:0 0 28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{position:relative;z-index:2;background:var(--amber);color:var(--ink)}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:18px;padding-bottom:18px}
+.stats b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
+.stats span{font-weight:600;font-size:14px}
+section{padding:84px 0}
+.k{color:var(--amber);font:600 13px Barlow;letter-spacing:.3em;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,56px);font-weight:700;margin:8px 0 38px}
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.sv div{background:var(--card);padding:30px 24px;transition:.2s}
+.sv div:hover{background:var(--ink);color:#fff}
+.sv b{font:700 44px "Barlow Condensed",sans-serif;color:var(--amber)}
+.sv h3{font-size:24px;margin:6px 0 8px}
+.sv p{margin:0;color:var(--mut);font-size:15px}.sv div:hover p{color:#b9bec4}
+.dark{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.dark .card{background:#181b1e;border-color:#2a2e33}
+.card .im{aspect-ratio:4/3;width:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im{transform:scale(1.05)}
+.iw{overflow:hidden}
+.ph{background:linear-gradient(135deg,#2a2e33,#1a1d20);position:relative}
+.ph::after{content:"▦";position:absolute;inset:0;display:grid;place-items:center;font-size:48px;color:rgba(245,163,0,.35)}
+.card .b{padding:18px 20px 22px}
+.tag{display:inline-block;background:var(--amber);color:var(--ink);font:700 12px Barlow;letter-spacing:.12em;text-transform:uppercase;padding:2px 10px}
+.card h3{font-size:25px;margin:10px 0 4px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.dark .card p{color:#9aa0a8}
+.tools{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:5}
+.tools button{width:36px;height:36px;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:15px}
+.tools button.arm{background:#c0392b}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.about li::before{content:"■";color:var(--amber);margin-right:12px;font-size:12px}
+.blk{aspect-ratio:1;background:linear-gradient(160deg,rgba(14,16,18,.2),rgba(14,16,18,.9)),repeating-linear-gradient(45deg,#23272b 0 18px,#1a1d20 18px 36px);position:relative;border-left:10px solid var(--amber)}
+.blk span{position:absolute;left:24px;bottom:24px;right:24px;color:#fff;font:700 clamp(26px,3.4vw,40px)/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.nws{cursor:pointer}
+.nws .d{font-size:13px;color:var(--amber);font-weight:600;letter-spacing:.08em}
+.empty{grid-column:1/-1;padding:40px;text-align:center;border:2px dashed var(--line);color:var(--mut)}
+footer{background:var(--ink);color:#c7cacf;padding:56px 0 30px;border-top:3px solid var(--amber)}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h3{color:#fff;font-size:22px;margin-bottom:10px}
+footer small{display:block;margin-top:36px;border-top:1px solid #2a2e33;padding-top:18px;color:#7c828a}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#111;color:#fff;border-top:3px solid var(--amber);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+#bar button{background:#2a2e33;color:#fff;border:0;padding:9px 14px;font:600 14px Barlow;cursor:pointer}
+#bar button.on{background:var(--amber);color:var(--ink)}
+#bar span{font-size:12px;color:var(--amber);font-weight:600;letter-spacing:.1em}
+#md{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 14px 30px}
+#md.o{display:flex}
+.mb{background:var(--card);color:var(--fg);width:100%;max-width:640px;padding:26px;border-top:5px solid var(--amber)}
+.mb h3{font-size:32px;margin-bottom:16px}
+.mb label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+.mb input,.mb textarea{width:100%;padding:10px 12px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+.mb textarea{min-height:90px;resize:vertical}
+.mb .pv{max-height:160px;margin-top:8px;object-fit:cover}
+.mb .row{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+.mb .row .btn{padding:10px 20px}
+.msg{font-size:13px;color:var(--mut);margin-top:6px}
+.art{white-space:pre-line}.more{grid-column:1/-1;text-align:center}.lk{background:none;border:0;color:#c0392b;cursor:pointer;font:inherit;padding:4px 0;text-decoration:underline}.pw{margin-top:6px}.blk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.blk b{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(14,16,18,.88))}.blk span{z-index:1}
+@media(max-width:900px){nav{display:none}.header-cta{margin-left:auto}.grid,.sv{grid-template-columns:1fr 1fr}.about,footer .g{grid-template-columns:1fr}.stats .w{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid,.sv{grid-template-columns:1fr}section{padding:60px 0}header .w{gap:10px}.logo{white-space:nowrap;font-size:19px;gap:8px}.logo svg{width:34px;height:34px}.header-cta{white-space:nowrap;padding:9px 14px;font-size:14px;letter-spacing:.04em}.eyebrow{letter-spacing:.14em;font-size:12px}.eyebrow::before{width:24px}.hero p{font-size:16px}.stats b{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-label="Logo Anh Tuấn"><polygon points="0,0 40,0 40,28 28,40 0,40" fill="#F5A300"/><path d="M7 33 L20 7 L33 33 H27.2 L20 18.5 L12.8 33 Z" fill="#0e1012"/><rect x="13" y="25.5" width="14" height="3.4" fill="#0e1012"/><rect x="3" y="3" width="8" height="2.4" fill="#0e1012"/></svg><div><span id="nm"></span><small id="tg"></small></div></a>
+<nav><a href="#dich-vu">Dịch vụ</a><a href="#du-an">Dự án</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tin-tuc">Tin tức</a><a href="#lien-he">Liên hệ</a></nav>
+<a class="btn header-cta" id
